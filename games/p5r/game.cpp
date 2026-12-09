@@ -553,6 +553,11 @@ void game::after_init() {
     const LoadedModule* m = module_at(find_symbol("nnMain"));
     if (m && (g_interval_setter = hook_function(m->base + 0x1048ee0, interval_setter_hook))) {
         g_main_base = m->base;
+        // Skip boot logos (LOGO_DRAW) and opening movie directly to TITLE_DRAW via GAME_SEQUENCE state 7 (main+cb3d4c).
+        if (env_int("NX_SKIP_INTRO", 1) != 0) {
+            st<uint8_t>(m->base + 0x22c89a0, 1);
+            log("p5r: intro skip enabled (main+0x22c89a0 = 1)");
+        }
         if (std::getenv("NX_P5R_CULL_CHECK") && !(g_cull_job = hook_function(m->base + 0xab0f50, cull_job_hook)))
             log("p5r: the culling job could not be hooked: NX_P5R_CULL_CHECK off");
     } else {

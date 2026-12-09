@@ -411,5 +411,7 @@ object Lang {
         put("System", "Système", "System", "Sistema", "Sistema", "システム", "시스템", "系统默认", "系統預設")
         put("Setup", "Config.", "Setup", "Config.", "Config.", "設定", "설정", "设置", "設定")
         put("Data", "Données", "Daten", "Dati", "Dados", "データ", "데이터", "数据", "資料")
+        put("Skip intro", "Passer l'intro", "Intro überspringen", "Salta l'intro", "Pular introdução",
+                "イントロをスキップ", "인트로 건너뛰기", "跳过开场动画", "跳過開場動畫")
     }
 }

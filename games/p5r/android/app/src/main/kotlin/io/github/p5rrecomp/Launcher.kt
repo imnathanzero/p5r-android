@@ -205,6 +205,11 @@ class Launcher : ComponentActivity() {
             0, isSwitch = true, switchOnValue = "1"
         ),
         OptionDef(
+            "NX_SKIP_INTRO", "Saltar introducción", "Skip intro",
+            listOf("1", "0"), listOf("Activado", "Desactivado"), listOf("On", "Off"),
+            0, isSwitch = true, switchOnValue = "1"
+        ),
+        OptionDef(
             "NX_TOUCH_SHOW", "Controles táctiles", "On-screen controls",
             listOf("1", "0"), listOf("Activados", "Desactivados"), listOf("On", "Off"),
             0, isSwitch = true, switchOnValue = "1"
@@ -535,7 +540,7 @@ class Launcher : ComponentActivity() {
                             }
                             1 -> {
                                 item { SectionSubheading(t("Idioma y salida", "Language and output")) }
-                                val g1 = listOf("language", "RESOLUTION", "NX_HUD_1080", "NX_STRETCH")
+                                val g1 = listOf("language", "RESOLUTION", "NX_HUD_1080", "NX_STRETCH", "NX_SKIP_INTRO")
                                 g1.forEachIndexed { idx, key ->
                                     item(key = key) { OptionCardItem(key, idx, g1.size) }
                                 }
