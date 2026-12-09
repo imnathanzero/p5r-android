@@ -15,3 +15,7 @@ __pycache__/
 # Local tooling state and run logs.
 nx.log
 *.log
+.gradle/
+local.properties
+games/p5r/android/build/
+games/p5r/android/app/build/

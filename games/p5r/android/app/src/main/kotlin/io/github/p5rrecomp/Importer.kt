@@ -1,0 +1,28 @@
+package io.github.p5rrecomp
+
+/**
+ * JNI bridge to libp5rimport.so (games/p5r/import/p5r_import_jni.cpp),
+ * loaded only inside ImportActivity's isolated ":import" process.
+ */
+object Importer {
+    init {
+        System.loadLibrary("p5rimport")
+    }
+
+    @JvmStatic
+    external fun run(
+        nspFd: Int,
+        nspName: String,
+        keysPath: String,
+        titleKeysPath: String,
+        dataDir: String,
+        workDir: String,
+        jobs: Int
+    ): Int
+
+    @JvmStatic
+    external fun progress(): IntArray
+
+    @JvmStatic
+    external fun error(): String
+}
